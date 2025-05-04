@@ -166,12 +166,12 @@ save_json(patient_payload, "patient_details_payload")
 
         <h3>Task 1: Parent SNOMED Condition</h3>
        <ul>
-        <li class="output-point">Extracted a patient (e.g., <code>Criselda Dorothea Johnson</code>) and their conditions from OpenEMR.</li></ul>
-        <li><a class="output-link">Retrieved SNOMED CT code (e.g., <code>"444814009"</code> for Viral sinusitis) and queried Hermes with <code>constraint=>!{code}</code> to get a parent term (<code>"Sinusitis"</code>, code <code>"36971009"</code>).</a></li>
-        <li><a class="output-link"></a>Created a Patient resource (patient_details_payload.json) and a Condition resource (<code>parent_condition_payload.json</code>) with fields like <code>meta.profile, clinicalStatus, and bodySite ("Nasal sinus structure")</code></li>
-        <li><a class="output-link">Posted both to Primary Care EHR, confirmed by <code>status 201</code> (output: <code>"Condition created: 1755"</code>).</a></li>
-        <li><a class="output-link">Saved as JSON for validation.</a></li>
-       
+        <li class="output-point">Extracted a patient (e.g., <code>Criselda Dorothea Johnson</code>) and their conditions from OpenEMR.
+        <li class="output-point">Retrieved SNOMED CT code (e.g., <code>"444814009"</code> for Viral sinusitis) and queried Hermes with <code>constraint=>!{code}</code> to get a parent term (<code>"Sinusitis"</code>, code <code>"36971009"</code>).</li>
+        <li class="output-point">Created a Patient resource (patient_details_payload.json) and a Condition resource (<code>parent_condition_payload.json</code>) with fields like <code>meta.profile, clinicalStatus, and bodySite ("Nasal sinus structure")</code></li>
+        <li class="output-point">Posted both to Primary Care EHR, confirmed by <code>status 201</code> (output: <code>"Condition created: 1755"</code>).</li>
+        <li class="output-point">Saved as JSON for validation.</a></li>/a
+       </ul>
         
         <pre><code class="language-python">url = f"{SNOMED_HERMES_URL}/search?constraint=>!{code}"
 response = requests.get(url)
@@ -184,11 +184,11 @@ parent_term = response.json()[0]["preferredTerm"]</code></pre>
         </p>
 
         <h3 style="margin-top: 50px; margin-bottom: 25px;">Task 2: Child SNOMED Condition</h3>
-       
-        <li><a class="output-link">Reused the Task 1 patient and retrieved a child SNOMED term ("Viral sinusitis", code <code>"444814009"</code>) using <code>constraint=<<{code}</code>.</a></li>
-        <li><a class="output-link">Created a Condition resource (<code>child_condition_payload.json</code>) with similar structure, posted to <code>http://137.184.71.65:8080/fhir/Condition</code> (output: <code>"Child Condition Created: 1756"</code>).</a></li>
-        <li><a class="output-link">Saved as JSON for validation.</a></li>
-     
+       <ul>
+        <li class="output-point">Reused the Task 1 patient and retrieved a child SNOMED term ("Viral sinusitis", code <code>"444814009"</code>) using <code>constraint=<<{code}</code>.</li>
+        <li class="output-point">Created a Condition resource (<code>child_condition_payload.json</code>) with similar structure, posted to <code>http://137.184.71.65:8080/fhir/Condition</code> (output: <code>"Child Condition Created: 1756"</code>).</li>
+        <li class="output-point">Saved as JSON for validation.</li>
+       </ul>
         
         <pre><code class="language-python">
 url = f"{SNOMED_HERMES_URL}/search?constraint=<{code}"
@@ -202,11 +202,11 @@ child_term = response.json()[0]["preferredTerm"]</code></pre>
         </p>
 
         <h3 style=" margin-top: 50px; margin-bottom: 25px;">Task 3: Observation</h3>
-       
-        <li><a class="output-link">Checked for existing Blood Pressure Observation in OpenEMR; none found, so created a synthetic Observation using LOINC codes (<code>85354-9</code> for panel, <code>8480-6</code> for systolic, <code>8462-4</code> for diastolic)</a></li>
-        <li><a class="output-link">Structured with status, category, component (122/83 mmHg), and subject referencing the Task 1 patient.</a></li>
-        <li><a class="output-link">Posted to <code>http://137.184.71.65:8080/fhir/Observation</code> (output: <code>"Blood Pressure observation successfully created 1757"</code>).</a></li>
-       
+       <ul>
+        <li class="output-point">Checked for existing Blood Pressure Observation in OpenEMR; none found, so created a synthetic Observation using LOINC codes (<code>85354-9</code> for panel, <code>8480-6</code> for systolic, <code>8462-4</code> for diastolic)</li>
+        <li class="output-point">Structured with status, category, component (122/83 mmHg), and subject referencing the Task 1 patient.</li>
+        <li class="output-point">Posted to <code>http://137.184.71.65:8080/fhir/Observation</code> (output: <code>"Blood Pressure observation successfully created 1757"</code>).</li>
+       </ul>
         
         <pre><code class="language-python">bp_payload = {
   "resourceType":"Observation","status":"final",
@@ -224,10 +224,10 @@ child_term = response.json()[0]["preferredTerm"]</code></pre>
         </p>
 
         <h3 style=" margin-top: 50px; margin-bottom: 25px;">Task 4: Procedure</h3>
-        
-        <li><a class="output-link">Created a Procedure resource for Tooth Extraction (SNOMED CT code <code>"55162003"</code>) since no procedures existed in OpenEMR</a></li>
-        <li><a class="output-link">Included status, code, subject, and performedDateTime, posted to <code>http://137.184.71.65:8080/fhir/Procedure</code> (output: <code>"Procedure successfully created"</code>).</a></li>
-        
+       <ul> 
+        <li class="output-point">Created a Procedure resource for Tooth Extraction (SNOMED CT code <code>"55162003"</code>) since no procedures existed in OpenEMR</li>
+        <li class="output-point">Included status, code, subject, and performedDateTime, posted to <code>http://137.184.71.65:8080/fhir/Procedure</code> (output: <code>"Procedure successfully created"</code>).</li>
+       </ul> 
         
         <pre><code class="language-python">procedure_payload = {
   "resourceType":"Procedure","status":"completed",
@@ -243,11 +243,11 @@ child_term = response.json()[0]["preferredTerm"]</code></pre>
         </p>
 
         <h3 style=" margin-top: 50px; margin-bottom: 25px;">Task 5: HL7 v2 Message Generation</h3>
-        
-        <li><a class="output-link">Generated an <code>ADT_A01</code> message using hl7apy, pulling data from <code>patient_details_payload.json</code> and <code>parent_condition_payload.json</code>.</a></li>
-        <li><a class="output-link">Included segments: MSH, PID, PV1, DG1 (ICD-10 <code>"J32.9"</code> for Sinusitis).</a></li>
-        <li><a class="output-link">Saved as new_patient.txt (output: <code>MSH|^~&|OpenEMR_FHIR|...</code>).</a></li>
-        
+       <ul> 
+        <li class="output-point">Generated an <code>ADT_A01</code> message using hl7apy, pulling data from <code>patient_details_payload.json</code> and <code>parent_condition_payload.json</code>.</li>
+        <li class="output-point">Included segments: MSH, PID, PV1, DG1 (ICD-10 <code>"J32.9"</code> for Sinusitis).</li>
+        <li class="output-point">Saved as new_patient.txt (output: <code>MSH|^~&|OpenEMR_FHIR|...</code>).</li>
+       </ul> 
         
         <pre><code class="language-python">from hl7apy.core import Message
 msg = Message("ADT_A01")
