@@ -36,15 +36,15 @@
       <h2>Key Insights Gained from the Project</h2>
       <p>The development of our ETL pipeline for FHIR-based healthcare data exchange provided several critical insights:
     </p>
-      <p style="list-style-position: inside; padding-left: 2em; margin-top: 25px;"><strong>1. FHIR API Variability and Standardization:</strong></p>
+      <p style="list-style-position: inside; padding-left: 2em; margin-top: 25px; margin-bottom: 10px"><strong>1. FHIR API Variability and Standardization:</strong></p>
       <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>FHIR APIs, despite being standardized, exhibit implementation differences across systems like OpenEMR and Primary Care EHR. Tasks 1 and 2 demonstrated the need for robust authentication handling (using bearer tokens) and error management to ensure reliable data extraction, as seen in the successful retrieval of patient and condition data</p>
       <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 20px;"><strong>•  </strong>Using SNOMED CT codes (e.g., <code>"444814009"</code> for Viral sinusitis in Task 2) underscored the importance of standardized terminologies for interoperability, but mapping parent and child concepts via the Hermes Terminology Server required careful handling of hierarchical relationships.</p>
 
-      <p style="list-style-position: inside; padding-left: 2em; margin-top: 25px;"><strong>2. Data Transformation Nuances:</strong></p>
+      <p style="list-style-position: inside; padding-left: 2em; margin-top: 25px; margin-bottom: 10px"><strong>2. Data Transformation Nuances:</strong></p>
       <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Transforming FHIR JSON to HL7 v2 messages (Task 5) was complex due to structural differences. Automating ICD-10 mappings (e.g., mapping SNOMED code <code>"444814009"</code> to ICD-10 <code>"J32.9"</code> for Sinusitis) required precise API calls and error handling, highlighting the need for robust transformation logic.</p>
       <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 20px;"><strong>•  </strong>Handling inconsistent data, such as missing address fields, necessitated default values (e.g., <code>"DefaultDistrict"</code>) and cleaning techniques to ensure compatibility with the target API.</p>
 
-      <p style="list-style-position: inside; padding-left: 2em;" margin-top: 25px;><strong>3. Visualization and Clinical Insights::</strong></p>
+      <p style="list-style-position: inside; padding-left: 2em;" margin-top: 25px; margin-bottom: 10px><strong>3. Visualization and Clinical Insights::</strong></p>
       <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Analysis of conditions from OpenEMR (Task 1) revealed a high prevalence of respiratory disorders, such as sinusitis, visualized in a bar chart showing condition counts by SNOMED CT category.</p>
       <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 20px;"><strong>•  </strong>Blood pressure data from Task 3 (<code>122/83 mmHg</code>, classified as normal) provided actionable insights for patient monitoring, demonstrating the pipeline's utility in clinical contexts.</p>
       <h2>General Reflection</h2>
