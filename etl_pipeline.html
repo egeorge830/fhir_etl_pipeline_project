@@ -158,8 +158,7 @@ if res_patient.status_code != 201:
     print(" Failed to post patient.")
     return
 print(" Patient created:", res_patient.json()['id'])
-save_json(patient_payload, "patient_details_payload")
-        </code></pre>
+save_json(patient_payload, "patient_details_payload")</code></pre>
 
         <!-- Detailed Task Descriptions -->
         <h2>Task Details</h2>
@@ -177,8 +176,7 @@ save_json(patient_payload, "patient_details_payload")
 url = f"{SNOMED_HERMES_URL}/search?constraint=>!{code}"
 res = requests.get(url)
 parent_code = res.json()[0]["conceptId"]
-parent_term = res.json()[0]["preferredTerm"]
-        </code></pre>
+parent_term = res.json()[0]["preferredTerm"]</code></pre>
 
         <p>
           <strong>Challenge:</strong> Initial selection of hypertriglyceridemia failed due to spelling mismatch ("hypertriglyceridaemia") and missing finding site.<br>
@@ -196,8 +194,7 @@ parent_term = res.json()[0]["preferredTerm"]
 url = f"{SNOMED_HERMES_URL}/search?constraint=<<{code}"
 res = requests.get(url)
 child_code = res.json()[0]["conceptId"]
-child_term = res.json()[0]["preferredTerm"]
-        </code></pre>
+child_term = res.json()[0]["preferredTerm"]</code></pre>
         <p>
           <strong>Challenge:</strong> Some codes had no children.<br>
           <strong>Resolution:</strong> Used error handling to skip conditions without child terms, logging a warning.
@@ -243,8 +240,7 @@ observation_payload = {
             "valueQuantity": {"value": 83, "unit": "mmHg"}
         }
     ]
-}
-        </code></pre>
+}</code></pre>
         <p>
           <strong>Challenge:</strong> Observation structures are complex and required nesting of components.          <br>
           <strong>Resolution:</strong> We followed the FHIR examples closely and validated JSON structure before posting.
@@ -269,8 +265,7 @@ procedure_payload = {
     },
     "subject": {"reference": f"Patient/{patient_id}"},
     "performedDateTime": datetime.datetime.now().isoformat()
-}
-        </code></pre>
+}</code></pre>
         <p>
           <strong>Challenge:</strong> The resource structure was unfamiliar at first.
           <br>
