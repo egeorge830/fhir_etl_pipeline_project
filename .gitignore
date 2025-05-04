@@ -159,11 +159,13 @@ cython_debug/
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 .idea/
+# .gitignore
+# .gitignore
 
-# Sensitive files
-data/access_token.json
-data/client_id.txt
-data/client_secret.txt
-data/url_from_browser.txt
+# Sensitive OAuth files
+access_token.json
+client_id.txt
+client_secret.txt
+url_from_browser.txt
 
 

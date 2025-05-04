@@ -3,7 +3,6 @@ import json
 import requests
 from FHIR_ETL_Project.registration import get_client_id_from_file, data_dir, TOKEN_URL
 
-
 def get_refresh_token_from_file():
     file_path = Path(data_dir / "access_token.json")
     if not file_path.exists():
