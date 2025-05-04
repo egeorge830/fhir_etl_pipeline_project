@@ -305,3 +305,8 @@ html {
 .output-link {
   font-size: 1.2rem;    /* or 18px, 1.3rem—whatever feels right */
 }
+.output-point {
+  list-style-position: inside;  /* bullet drawn inside padding */
+  padding-left: 2em;            /* indent the text */
+  font-size: 1.2rem;            /* control text size centrally */
+}
