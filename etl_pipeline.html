@@ -104,9 +104,9 @@
         
 
         <h3 style="font-size: 25px;">Tools for Target API Format:</h3>
-        <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Python json library to structure FHIR payloads (e.g., <code>child_condition_payload.json</code>).
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Python json library to structure FHIR payloads (e.g., <code>child_condition_payload.json</code>).
 </p>
-        <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 30px;"><strong>•  </strong>hl7apy library for HL7 v2 message generation (Task 5), mapping FHIR data to segments like DG1 (ICD-10 <code>"J32.9"</code>).</p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 30px;"><strong>•  </strong>hl7apy library for HL7 v2 message generation (Task 5), mapping FHIR data to segments like DG1 (ICD-10 <code>"J32.9"</code>).</p>
         <pre><code def get_snomed_parent(code):
     url = f"{SNOMED_HERMES_URL}/search?constraint=>!{code.strip()}"
     res = requests.get(url)
@@ -144,13 +144,13 @@ if ":" in prop_value:
             After transformation, we loaded the processed resources into the Primary Care FHIR server via POST requests. Each request sent a JSON object representing a fully formed FHIR resource (Patient, Condition, etc.) to endpoints like <code>/Patient</code> and <code>/Condition</code>. These resources included the necessary metadata and profile declarations so they would pass server-side validation. The Python <code>requests.post()</code> method was used to upload data, and success was confirmed with <code>status_code == 201</code>.
         <h3>Process: </h3>
         <p style="list-style-position: inside; padding-left: 2em; margin-top: 25px; margin-bottom: 10px"><strong>•  </strong>Posted Patient resource (patient_details_payload.json) to http://137.184.71.65:8080/fhir/Patient (Task 1), confirmed by status code 201.</p>
-        <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Posted Condition resources (parent_condition_payload.json, child_condition_payload.json) to http://137.184.71.65:8080/fhir/Condition (Tasks 1, 2).</p>
-        <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Posted Blood Pressure Observation (Task 3) to http://137.184.71.65:8080/fhir/Observation and Tooth Extraction Procedure (Task 4) to http://137.184.71.65:8080/fhir/Procedure.</p>
-        <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 30px;"><strong>•  </strong>Saved resources locally (e.g., patient_details_payload.json, parent_condition_payload.json) for validation and debugging.</p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Posted Condition resources (parent_condition_payload.json, child_condition_payload.json) to http://137.184.71.65:8080/fhir/Condition (Tasks 1, 2).</p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Posted Blood Pressure Observation (Task 3) to http://137.184.71.65:8080/fhir/Observation and Tooth Extraction Procedure (Task 4) to http://137.184.71.65:8080/fhir/Procedure.</p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 30px;"><strong>•  </strong>Saved resources locally (e.g., patient_details_payload.json, parent_condition_payload.json) for validation and debugging.</p>
 
         <h3>Validation: </h3>
         <p style="list-style-position: inside; padding-left: 2em; margin-top: 25px; margin-bottom: 10px"><strong>•  </strong>Resources included meta.profile for separate validation against custom profiles (e.g., http://example.org/StructureDefinition/my-condition-profile).</p>
-        <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 30px;"><strong>•  </strong>Validation was performed outside the ETL process, as instructed.</p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 30px;"><strong>•  </strong>Validation was performed outside the ETL process, as instructed.</p>
           
         <pre><code res_patient = requests.post(PRIMARY_PATIENT_URL, headers=get_headers(), json=patient_payload)
 if res_patient.status_code != 201:
@@ -158,7 +158,7 @@ if res_patient.status_code != 201:
     return
 print(" Patient created:", res_patient.json()['id'])
 save_json(patient_payload, "patient_details_payload")
-</code></pre>
+               </code></pre>
 
         <!-- Detailed Task Descriptions -->
         <h2>Task Details</h2>
