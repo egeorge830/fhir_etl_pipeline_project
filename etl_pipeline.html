@@ -170,7 +170,7 @@ save_json(patient_payload, "patient_details_payload")
         <li class="output-point">Retrieved SNOMED CT code (e.g., <code>"444814009"</code> for Viral sinusitis) and queried Hermes with <code>constraint=>!{code}</code> to get a parent term (<code>"Sinusitis"</code>, code <code>"36971009"</code>).</li>
         <li class="output-point">Created a Patient resource (patient_details_payload.json) and a Condition resource (<code>parent_condition_payload.json</code>) with fields like <code>meta.profile, clinicalStatus, and bodySite ("Nasal sinus structure")</code></li>
         <li class="output-point">Posted both to Primary Care EHR, confirmed by <code>status 201</code> (output: <code>"Condition created: 1755"</code>).</li>
-        <li class="output-point">Saved as JSON for validation.</a></li>/a
+        <li class="output-point">Saved as JSON for validation.</li>
        </ul>
         
         <pre><code class="language-python">url = f"{SNOMED_HERMES_URL}/search?constraint=>!{code}"
