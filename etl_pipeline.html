@@ -246,7 +246,7 @@ child_term = response.json()[0]["preferredTerm"]</code></pre>
         <ul>
         <li><a>Generated an <code>ADT_A01</code> message using hl7apy, pulling data from <code>patient_details_payload.json</code> and <code>parent_condition_payload.json</code>.</a></li>
         <li><a>Included segments: MSH, PID, PV1, DG1 (ICD-10 <code>"J32.9"</code> for Sinusitis).</a></li>
-        <li><a>Saved as new_patient.txt (output: <code>MSH|^~&|OpenEMR_FHIR|...</code>).</a></li>
+        <a>Saved as new_patient.txt (output: <code>MSH|^~&|OpenEMR_FHIR|...</code>).</a>
         </ul>
         
         <pre><code class="language-python">from hl7apy.core import Message
@@ -258,7 +258,7 @@ msg.pid.pid_5 = patient_name
 # … PV1, DG1 …
 with open("data/adt_message.txt","w") as f:
     f.write(msg.to_er7())</code></pre>
-        <p>
+        <p style="margin-top: 20px; margin-bottom: 20px;">
           <strong>Challenge:</strong> The main challenges we encountered were threefold. First, a terminology mismatch: the American spelling “Hypertriglyceridemia” did not match the British “hypertriglyceridaemia,” and the resource lacked a finding site, causing lookup failures. Second, access token refresh errors repeatedly forced us to manually retrieve new tokens. Third, our ETL pipeline initially returned a variety of conditions that weren’t true “disorders,” cluttering the dataset with irrelevant entries.
           <br>
           <strong>Resolution:</strong> To resolve these issues, we took a multi‑pronged approach. We chose “sinusitis” as a reliable fallback condition because its SNOMED mappings are consistent, thereby avoiding spelling and site mismatches. We also added robust error handling to our <code>get_access_token()</code> function so that it automatically refreshes or re‑retrieves tokens whenever the API returns authentication failures. Finally, we implemented a simple Python filter that loops through retrieved conditions and keeps only those whose display name contains “(disorder),” ensuring we process only true disorder resources.
