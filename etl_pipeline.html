@@ -166,9 +166,9 @@ save_json(patient_payload, "patient_details_payload")
 
         <h3>Task 1: Parent SNOMED Condition</h3>
        
-        <li><a>Extracted a patient (e.g., <code>Criselda Dorothea Johnson</code>) and their conditions from OpenEMR.</a></li>
-        <li><a>Retrieved SNOMED CT code (e.g., <code>"444814009"</code> for Viral sinusitis) and queried Hermes with <code>constraint=>!{code}</code> to get a parent term (<code>"Sinusitis"</code>, code <code>"36971009"</code>).</a></li>
-        <li><a></a>Created a Patient resource (patient_details_payload.json) and a Condition resource (<code>parent_condition_payload.json</code>) with fields like <code>meta.profile, clinicalStatus, and bodySite ("Nasal sinus structure")</code></li>
+        <li><a class="output-link">Extracted a patient (e.g., <code>Criselda Dorothea Johnson</code>) and their conditions from OpenEMR.</a></li>
+        <li><a class="output-link">Retrieved SNOMED CT code (e.g., <code>"444814009"</code> for Viral sinusitis) and queried Hermes with <code>constraint=>!{code}</code> to get a parent term (<code>"Sinusitis"</code>, code <code>"36971009"</code>).</a></li>
+        <li><a class="output-link"></a>Created a Patient resource (patient_details_payload.json) and a Condition resource (<code>parent_condition_payload.json</code>) with fields like <code>meta.profile, clinicalStatus, and bodySite ("Nasal sinus structure")</code></li>
         <li><a>Posted both to Primary Care EHR, confirmed by <code>status 201</code> (output: <code>"Condition created: 1755"</code>).</a></li>
         <li><a>Saved as JSON for validation.</a></li>
        
