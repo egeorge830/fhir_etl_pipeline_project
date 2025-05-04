@@ -298,3 +298,10 @@ html {
 #etl ul li a:hover {
   color: #F2B134;           /* change to your highlight color on hover */
 }
+/* ──────────────────────────────────────────────────────────────────
+   Increasing the Font size of link text
+────────────────────────────────────────────────────────────────── */
+/* increase font for the “output” link */
+.output-link {
+  font-size: 1.2rem;    /* or 18px, 1.3rem—whatever feels right */
+}
