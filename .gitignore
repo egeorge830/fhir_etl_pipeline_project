@@ -161,8 +161,11 @@ cython_debug/
 .idea/
 # .gitignore
 # .gitignore
-data/access_token.json
-*.pyc
-__pycache__/
-.env
+
+# Sensitive OAuth files
+access_token.json
+client_id.txt
+client_secret.txt
+url_from_browser.txt
+
 
