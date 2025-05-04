@@ -93,47 +93,72 @@
         <!-- Transformation -->
         <h2>Transformation</h2>
         <img src="images/transformation_image.png" alt="ETL Transformation" class="section-image">
-        <p>
-            Once the data was extracted, we began formatting and enriching it to match the custom profile requirements of the Primary Care FHIR server. We used the Hermes SNOMED CT API to enhance diagnosis data by finding either a parent <code>(constraint=>!{code})</code> or child <code>(constraint=<{code})</code> concept based on the original condition code. This SNOMED concept enrichment ensured semantic consistency and made our Condition resources suitable for posting. Additionally, we injected required FHIR elements like <code>"meta.profile", "deceasedBoolean", and "address.district"</code>.
-
-        </p>
-        
+       
         <p style="margin-top: 20px; margin-bottom: 20px;">For each transformation, we parsed the raw FHIR JSON and either modified or added missing fields. We structured addresses to include city, district, and postal code. In Condition resources, we added severity, category, and bodySite fields using proper SNOMED values. All formatting was done in Python using native dictionaries and helper functions for clarity and reuse. These transformations ensured compatibility with the target server’s <code>$validate</code> conformance check.
         </p>
-        <h3 style="font-size: 25px;">SNOMED CT Lookups</h3>
-        <pre><code class="language-http"># Parent term
-GET {SNOMED_HERMES_URL}/search?constraint=&gt;!{code}
+        <h3 style="font-size: 25px;">Techniques for Cleaning and Formatting:</h3>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Filtered conditions to include only disorders (e.g., Viral sinusitis in <code>disorder_condition.json</code>) using a for loop and if condition.</p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Added required FHIR fields: meta.profile (e.g., <code>http://example.org/StructureDefinition/my-patient-profile</code>), <code>deceasedBoolean: false</code>, and <code>address.district: "DefaultDistrict"</code> in <code>patient_details_payload.json</code>.</p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Enriched Condition resources with severity, category, and bodySite (e.g., <code>"Nasal sinus structure"</code> in <code>parent_condition_payload.json</code>).</p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 30px;"><strong>•  </strong>Used SNOMED CT Hermes API for parent <code>(constraint=>!{code})</code> and child <code>(constraint=<<{code})</code> lookups (e.g., <code>"Sinusitis"</code> and <code>"Viral sinusitis"</code>).</p>
+        
 
-# Child term
-GET {SNOMED_HERMES_URL}/search?constraint=&lt;{code}</code></pre>
+        <h3 style="font-size: 25px;">Tools for Target API Format:</h3>
+        <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Python json library to structure FHIR payloads (e.g., <code>child_condition_payload.json</code>).
+</p>
+        <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 30px;"><strong>•  </strong>hl7apy library for HL7 v2 message generation (Task 5), mapping FHIR data to segments like DG1 (ICD-10 <code>"J32.9"</code>).</p>
+        <pre><code def get_snomed_parent(code):
+    url = f"{SNOMED_HERMES_URL}/search?constraint=>!{code.strip()}"
+    res = requests.get(url)
+    if res.status_code == 200 and res.json():
+        save_json(res.json(), "parent_conditions")
+        parent_code = res.json()[0]['conceptId']
+        parent_term = res.json()[0]['preferredTerm']
+        url_parent = f"{SNOMED_HERMES_URL}/concepts/{parent_code}/properties?expand=0&format=id:syn"
+        res_parent = requests.get(url_parent)
+        if res_parent.status_code == 200 and res_parent.json():
+            properties = res_parent.json()
+            finding_site_code = None
+            finding_site_term = None
+            for key, value in properties.items():
+                if isinstance(value, dict):
+                    for prop_key, prop_value in value.items():
+                        if "Finding site" in prop_key:
+                           ».
 
-        <h3 style="font-size: 25px;">Field Injection &amp; Enrichment</h3>
-        <ul>
-          <li>Add <code>"deceasedBoolean": false</code> to all Patient resources.</li>
-          <li>Inject <code>"district": "DefaultDistrict"</code> into missing address fields.</li>
-          <li>Populate <code>severity</code>, <code>category</code>, and <code>bodySite</code> in Condition resources.</li>
-          <li>Ensure each resource includes the correct <code>meta.profile</code> for validation.</li>
-        </ul>
+```python
+if ":" in prop_value:
+                                finding_site_code, finding_site_term = prop_value.split(":", 1)
+                                finding_site_code = finding_site_code.strip()
+                                finding_site_term = finding_site_term.strip()
+                            break
+            return parent_code, parent_term, finding_site_code, finding_site_term
+    return None, None, None, None
+
+               </code></pre>
 
         <!-- Loading -->
         <h2>Loading</h2>
         <img src="images/loading_image.png" alt="ETL Loading" class="section-image">
         <p>
             After transformation, we loaded the processed resources into the Primary Care FHIR server via POST requests. Each request sent a JSON object representing a fully formed FHIR resource (Patient, Condition, etc.) to endpoints like <code>/Patient</code> and <code>/Condition</code>. These resources included the necessary metadata and profile declarations so they would pass server-side validation. The Python <code>requests.post()</code> method was used to upload data, and success was confirmed with <code>status_code == 201</code>.
+        <h3>Process: </h3>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 25px; margin-bottom: 10px"><strong>•  </strong>Posted Patient resource (patient_details_payload.json) to http://137.184.71.65:8080/fhir/Patient (Task 1), confirmed by status code 201.</p>
+        <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Posted Condition resources (parent_condition_payload.json, child_condition_payload.json) to http://137.184.71.65:8080/fhir/Condition (Tasks 1, 2).</p>
+        <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Posted Blood Pressure Observation (Task 3) to http://137.184.71.65:8080/fhir/Observation and Tooth Extraction Procedure (Task 4) to http://137.184.71.65:8080/fhir/Procedure.</p>
+        <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 30px;"><strong>•  </strong>Saved resources locally (e.g., patient_details_payload.json, parent_condition_payload.json) for validation and debugging.</p>
 
-        </p>
-        <p style="margin-top: 20px; margin-bottom: 20px;">We also saved each final resource locally in a <code>data/directory</code> as <code>.json</code> files (e.g., <code>good_patient_1.json</code>) for use in the separate validation and HL7 messaging tasks. This modular approach separated transformation from validation, as instructed by our professor, and made debugging easier. After loading, each resource was available via the Primary Care server's FHIR interface for testing, visualization, and downstream workflows.
-        </p>
-        <pre><code class="language-python">response = requests.post(
-    PRIMARY_PATIENT_URL,
-    headers=headers,
-    json=patient_payload
-)
-save_json(patient_payload, "good_condition_1.json")</code></pre>
-
-        <h3 style="font-size: 25px;">FHIR Server Endpoints</h3>
-        <pre><code>POST http://137.184.71.65:8080/fhir/Patient
-POST http://137.184.71.65:8080/fhir/Condition</code></pre>
+        <h3>Validation: </h3>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 25px; margin-bottom: 10px"><strong>•  </strong>Resources included meta.profile for separate validation against custom profiles (e.g., http://example.org/StructureDefinition/my-condition-profile).</p>
+        <p style="list-style-position: inside; padding-left: 4em; margin-top: 10px; margin-bottom: 30px;"><strong>•  </strong>Validation was performed outside the ETL process, as instructed.</p>
+          
+        <pre><code res_patient = requests.post(PRIMARY_PATIENT_URL, headers=get_headers(), json=patient_payload)
+if res_patient.status_code != 201:
+    print(" Failed to post patient.")
+    return
+print(" Patient created:", res_patient.json()['id'])
+save_json(patient_payload, "patient_details_payload")
+</code></pre>
 
         <!-- Detailed Task Descriptions -->
         <h2>Task Details</h2>
