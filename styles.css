@@ -310,3 +310,20 @@ html {
   padding-left: 1.5em;            /* indent the text */
   font-size: 1.2rem;            /* control text size centrally */
 }
+
+/* ──────────────────────────────────────────────────────────────────
+   Two‑up image row
+────────────────────────────────────────────────────────────────── */
+.image-row {
+  display: flex;
+  gap: 20px;               /* space between images */
+  justify-content: center; /* center them in the section */
+  flex-wrap: wrap;         /* allows wrapping on small screens */
+}
+
+.image-row .section-image {
+  width: 48%;              /* roughly half the container each */
+  margin: 0;               /* remove the auto‑centering */
+  height: auto;            /* maintain aspect ratio */
+}
+
