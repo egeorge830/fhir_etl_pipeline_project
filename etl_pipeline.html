@@ -197,8 +197,6 @@ url = f"{SNOMED_HERMES_URL}/search?constraint=<<{code}"
 res = requests.get(url)
 child_code = res.json()[0]["conceptId"]
 child_term = res.json()[0]["preferredTerm"]
-
-
         </code></pre>
         <p>
           <strong>Challenge:</strong> Some codes had no children.<br>
@@ -246,8 +244,6 @@ observation_payload = {
         }
     ]
 }
-
-
         </code></pre>
         <p>
           <strong>Challenge:</strong> Observation structures are complex and required nesting of components.          <br>
@@ -274,7 +270,6 @@ procedure_payload = {
     "subject": {"reference": f"Patient/{patient_id}"},
     "performedDateTime": datetime.datetime.now().isoformat()
 }
-
         </code></pre>
         <p>
           <strong>Challenge:</strong> The resource structure was unfamiliar at first.
@@ -301,7 +296,6 @@ pid.pid_5 = full_name
 msg.add(pid)
 with open(output_file, "w") as f:
     f.write(msg.to_er7())
-
         </code></pre>
         <p style="margin-top: 20px; margin-bottom: 20px;">
           <strong>Challenge:</strong> The main challenges we encountered were threefold. First, a terminology mismatch: the American spelling “Hypertriglyceridemia” did not match the British “hypertriglyceridaemia,” and the resource lacked a finding site, causing lookup failures. Second, access token refresh errors repeatedly forced us to manually retrieve new tokens. Third, our ETL pipeline initially returned a variety of conditions that weren’t true “disorders,” cluttering the dataset with irrelevant entries.</p>
