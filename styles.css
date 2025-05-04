@@ -307,6 +307,6 @@ html {
 }
 .output-point {
   list-style-position: inside;  /* bullet drawn inside padding */
-  padding-left: 2em;            /* indent the text */
+  padding-left: 1.5em;            /* indent the text */
   font-size: 1.2rem;            /* control text size centrally */
 }
