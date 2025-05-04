@@ -316,9 +316,9 @@ html {
 ────────────────────────────────────────────────────────────────── */
 .image-row {
   display: flex;
-  gap: 20px;
-  justify-content: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;      /* prevent stacking */
+  gap: 20px;              /* space between them */
+  justify-content: space-between;
 }
 
 .image-row .section-image {
@@ -326,15 +326,12 @@ html {
   height: auto;
 }
 
-/* First image: 40% */
 .image-row .section-image:nth-child(1) {
   flex: 0 0 40%;
   max-width: 40%;
 }
 
-/* Second image: 60% */
 .image-row .section-image:nth-child(2) {
   flex: 0 0 60%;
   max-width: 60%;
 }
-
