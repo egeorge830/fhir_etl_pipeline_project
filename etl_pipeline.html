@@ -143,13 +143,13 @@ if ":" in prop_value:
         <p>
             After transformation, we loaded the processed resources into the Primary Care FHIR server via POST requests. Each request sent a JSON object representing a fully formed FHIR resource (Patient, Condition, etc.) to endpoints like <code>/Patient</code> and <code>/Condition</code>. These resources included the necessary metadata and profile declarations so they would pass server-side validation. The Python <code>requests.post()</code> method was used to upload data, and success was confirmed with <code>status_code == 201</code>.
         <h3>Process: </h3>
-        <p style="list-style-position: inside; padding-left: 2em; margin-top: 25px; margin-bottom: 10px"><strong>•  </strong>Posted Patient resource (patient_details_payload.json) to http://137.184.71.65:8080/fhir/Patient (Task 1), confirmed by status code 201.</p>
-        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Posted Condition resources (parent_condition_payload.json, child_condition_payload.json) to http://137.184.71.65:8080/fhir/Condition (Tasks 1, 2).</p>
-        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Posted Blood Pressure Observation (Task 3) to http://137.184.71.65:8080/fhir/Observation and Tooth Extraction Procedure (Task 4) to http://137.184.71.65:8080/fhir/Procedure.</p>
-        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 30px;"><strong>•  </strong>Saved resources locally (e.g., patient_details_payload.json, parent_condition_payload.json) for validation and debugging.</p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 25px; margin-bottom: 10px"><strong>•  </strong>Posted Patient resource <code>(patient_details_payload.json)</code> to <code>http://137.184.71.65:8080/fhir/Patient</code> (Task 1), confirmed by status code <code>201</code>.</p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Posted Condition resources (<code>parent_condition_payload.json</code>, <code>child_condition_payload.json</code>) to<code> http://137.184.71.65:8080/fhir/Condition</code> (Tasks 1, 2).</p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Posted Blood Pressure Observation (Task 3) to <code>http://137.184.71.65:8080/fhir/Observation</code> and Tooth Extraction Procedure (Task 4) to <code>http://137.184.71.65:8080/fhir/Procedure</code>.</p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 30px;"><strong>•  </strong>Saved resources locally (e.g., <code>patient_details_payload.json</code>, <code>parent_condition_payload.json</code>) for validation and debugging.</p>
 
         <h3>Validation: </h3>
-        <p style="list-style-position: inside; padding-left: 2em; margin-top: 25px; margin-bottom: 10px"><strong>•  </strong>Resources included meta.profile for separate validation against custom profiles (e.g., http://example.org/StructureDefinition/my-condition-profile).</p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 25px; margin-bottom: 10px"><strong>•  </strong>Resources included <code>meta.profile</code> for separate validation against custom profiles (e.g., <code>http://example.org/StructureDefinition/my-condition-profile</code>).</p>
         <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 30px;"><strong>•  </strong>Validation was performed outside the ETL process, as instructed.</p>
           
         <pre><code res_patient = requests.post(PRIMARY_PATIENT_URL, headers=get_headers(), json=patient_payload)
@@ -158,7 +158,7 @@ if res_patient.status_code != 201:
     return
 print(" Patient created:", res_patient.json()['id'])
 save_json(patient_payload, "patient_details_payload")
-               </code></pre>
+        </code></pre>
 
         <!-- Detailed Task Descriptions -->
         <h2>Task Details</h2>
