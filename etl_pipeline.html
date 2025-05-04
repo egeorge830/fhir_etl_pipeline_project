@@ -47,26 +47,46 @@
         <!-- Extraction -->
         <h2>Extraction</h2>
         <img src="images/extraction_image.png" alt="ETL Extraction" class="section-image">
-        <p style="margin-top: 20px; margin-bottom: 20px;">Our extraction phase focused on retrieving clinical data from the OpenEMR FHIR server, specifically the Patient and Condition resources. We used RESTful API endpoints like <code>/Patient</code> and <code>/Condition?patient={id}</code> to gather the necessary information. Authentication was handled via OAuth 2.0 using a bearer token stored in a local file named <code>access_token.json</code>. Every request included this token in the Authorization header to gain secure access. We used query parameters like <code>birthdate=gt1900-01-01</code> and <code>name=Fernando</code> to filter specific patients.
-        </p>
-        <p style="margin-top: 20px; margin-bottom: 20px;">To handle edge cases, we implemented error checking by evaluating the status_code of each response. If a resource was missing or the request failed, the script skipped that entry and printed an error message. This helped us avoid halting the pipeline and ensured the system could recover gracefully from unexpected issues such as missing data or server errors.
-        </p>
+        
         <h3 style="font-size: 25px;">API Endpoints</h3>
-        <pre><code>GET https://in-info-web20.luddy.indianapolis.iu.edu/apis/default/fhir/Patient
-GET https://in-info-web20.luddy.indianapolis.iu.edu/apis/default/fhir/Condition?patient={id}</code></pre>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 10px;"><strong>•  OpenEMR FHIR API: </strong><code>https://in-info-web20.luddy.indianapolis.iu.edu/apis/default/fhir</code></p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 10px;"><strong>•  Patient query: </strong><code>GET /Patient?name=Criselda&gender=female</code> (Task 1) retrieved patient data (name: <code>Criselda Dorothea Johnson, birth date: 1968-06-29</code>).</p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 30px;"><strong>•  Condition query: </strong>GET /Condition?patient={id} fetched conditions, filtered for disorders (e.g., <code>Viral sinusitis</code>, SNOMED CT code <code>"444814009"</code>) using a for loop and if condition checking for <code>"(disorder)"</code> in the display name.</p>
+        
 
         <h3 style="font-size: 25px;">Authentication &amp; Authorization</h3>
-        <pre><code class="language-python">def get_access_token():
-    with open("data/access_token.json") as f:
-        return json.load(f)["access_token"]
-
-headers = {
-    "Authorization": f"Bearer {get_access_token()}",
-    "Content-Type": "application/json"
-}</code></pre>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 10px;"><strong>•  Bearer tokens</strong> loaded from <code>data/access_token.json</code> via <code>get_access_token()</code>.</p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 30px;"><strong>•  Headers: Authorization: </strong> Bearer [token], Content-Type: <code>application/json</code>.</p>
 
         <h3 style="font-size: 25px;">Error Handling</h3>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Checked status codes (e.g., <code>200 for GETs, 201 for POSTs</code>).</p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Skipped records with non-200 status codes, logging errors (e.g., <code>"No patient found"</code>).</p>
+        <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 30px;"><strong>•  </strong>Saved JSON outputs (e.g., <code>disorder_condition.json</code>) for debugging and traceability.</p>
         <p>
+        <pre><code class="language-python">def get_condition_snomed(patient_id):
+    url = f"{BASE_URL}/Condition?patient={patient_id}"
+    res = requests.get(url, headers=get_headers())
+    data = res.json()
+    if res.status_code == 200 and 'entry' in data:
+        save_json(data, "all_conditions")
+        disorder_conditions = []
+        for entry in data.get('entry', []):
+            resource = entry.get('resource', {})
+            code_codings = resource.get('code', {}).get('coding', [])
+            display = code_codings[0].get('display', '')
+            if '(disorder)' in display:
+                disorder_conditions.append({
+                    'condition_id': resource.get('id'),
+                    'snomed_code': code_codings[0].get('code'),
+                    'display': display,
+                    'verification': resource.get('verificationStatus', {}).get('coding', [])[0].get('code')
+                })
+        save_json(disorder_conditions, "disorder_conditions")
+        return disorder_conditions
+    return None
+</code></pre>
+
+        
           We skip any record whose API call returns a non-200 status, log the incident, and omit patients with no Condition resources.
         </p>
 
