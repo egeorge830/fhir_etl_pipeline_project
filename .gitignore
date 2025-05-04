@@ -161,9 +161,9 @@ cython_debug/
 .idea/
 
 # Sensitive files
-access_token.json
-client_id.txt
-client_secret.txt
-url_from_browser.txt
+data/access_token.json
+data/client_id.txt
+data/client_secret.txt
+data/url_from_browser.txt
 
 
