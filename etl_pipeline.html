@@ -178,7 +178,7 @@ url = f"{SNOMED_HERMES_URL}/search?constraint=>!{code}"
 res = requests.get(url)
 parent_code = res.json()[0]["conceptId"]
 parent_term = res.json()[0]["preferredTerm"]
-
+        </code></pre>
 
         <p>
           <strong>Challenge:</strong> Initial selection of hypertriglyceridemia failed due to spelling mismatch ("hypertriglyceridaemia") and missing finding site.<br>
