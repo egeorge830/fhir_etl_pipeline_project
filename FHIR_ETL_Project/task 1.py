@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import datetime
 
-# These are the FHIR & SNOMED server URLs
+# These are the FHIR & SNOMED servers
 BASE_URL = "https://in-info-web20.luddy.indianapolis.iu.edu/apis/default/fhir"
 PRIMARY_PATIENT_URL = "http://137.184.71.65:8080/fhir/Patient"
 PRIMARY_CONDITION_URL = "http://137.184.71.65:8080/fhir/Condition"
