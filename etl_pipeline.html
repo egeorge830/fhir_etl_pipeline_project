@@ -87,7 +87,7 @@
 </code></pre>
 
         
-          We skip any record whose API call returns a non-200 status, log the incident, and omit patients with no Condition resources.
+        
         </p>
 
         <!-- Transformation -->
@@ -173,10 +173,12 @@ save_json(patient_payload, "patient_details_payload")
         <li class="output-point">Saved as JSON for validation.</li>
        </ul>
         
-        <pre><code class="language-python">url = f"{SNOMED_HERMES_URL}/search?constraint=>!{code}"
-response = requests.get(url)
-parent_code = response.json()[0]["conceptId"]
-parent_term = response.json()[0]["preferredTerm"]</code></pre>
+        <pre><code class="language-python">
+url = f"{SNOMED_HERMES_URL}/search?constraint=>!{code}"
+res = requests.get(url)
+parent_code = res.json()[0]["conceptId"]
+parent_term = res.json()[0]["preferredTerm"]
+
 
         <p>
           <strong>Challenge:</strong> Initial selection of hypertriglyceridemia failed due to spelling mismatch ("hypertriglyceridaemia") and missing finding site.<br>
@@ -191,10 +193,13 @@ parent_term = response.json()[0]["preferredTerm"]</code></pre>
        </ul>
         
         <pre><code class="language-python">
-url = f"{SNOMED_HERMES_URL}/search?constraint=<{code}"
-response = requests.get(url)
-child_code = response.json()[0]["conceptId"]
-child_term = response.json()[0]["preferredTerm"]</code></pre>
+url = f"{SNOMED_HERMES_URL}/search?constraint=<<{code}"
+res = requests.get(url)
+child_code = res.json()[0]["conceptId"]
+child_term = res.json()[0]["preferredTerm"]
+
+
+        </code></pre>
         <p>
           <strong>Challenge:</strong> Some codes had no children.<br>
           <strong>Resolution:</strong> Used error handling to skip conditions without child terms, logging a warning.
@@ -208,16 +213,42 @@ child_term = response.json()[0]["preferredTerm"]</code></pre>
         <li class="output-point">Posted to <code>http://137.184.71.65:8080/fhir/Observation</code> (output: <code>"Blood Pressure observation successfully created 1757"</code>).</li>
        </ul>
         
-        <pre><code class="language-python">bp_payload = {
-  "resourceType":"Observation","status":"final",
-  "category":[{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/observation-category","code":"vital-signs"}]}],
-  "code":{"coding":[{"system":"http://loinc.org","code":"85354-9","display":"Blood pressure panel"}]},
-  "subject":{"reference":f"Patient/{patient_id}"},
-  "component":[
-    {"code":{"coding":[{"system":"http://loinc.org","code":"8480-6"}]},"valueQuantity":{"value":120,"unit":"mmHg"}},
-    {"code":{"coding":[{"system":"http://loinc.org","code":"8462-4"}]},"valueQuantity":{"value":80,"unit":"mmHg"}}
-  ]
-}</code></pre>
+        <pre><code class="language-python">
+observation_payload = {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [{
+        "coding": [{
+            "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+            "code": "vital-signs"
+        }]
+    }],
+    "code": {
+        "coding": [{
+            "system": "http://loinc.org",
+            "code": "85354-9",
+            "display": "Blood pressure panel with all children optional"
+        }]
+    },
+    "subject": {"reference": f"Patient/{patient_id}"},
+    "component": [
+        {
+            "code": {
+                "coding": [{"system": "http://loinc.org", "code": "8480-6"}]
+            },
+            "valueQuantity": {"value": 122, "unit": "mmHg"}
+        },
+        {
+            "code": {
+                "coding": [{"system": "http://loinc.org", "code": "8462-4"}]
+            },
+            "valueQuantity": {"value": 83, "unit": "mmHg"}
+        }
+    ]
+}
+
+
+        </code></pre>
         <p>
           <strong>Challenge:</strong> Observation structures are complex and required nesting of components.          <br>
           <strong>Resolution:</strong> We followed the FHIR examples closely and validated JSON structure before posting.
@@ -229,12 +260,22 @@ child_term = response.json()[0]["preferredTerm"]</code></pre>
         <li class="output-point">Included status, code, subject, and performedDateTime, posted to <code>http://137.184.71.65:8080/fhir/Procedure</code> (output: <code>"Procedure successfully created"</code>).</li>
        </ul> 
         
-        <pre><code class="language-python">procedure_payload = {
-  "resourceType":"Procedure","status":"completed",
-  "code":{"coding":[{"system":"http://snomed.info/sct","code":"80146002","display":"Appendectomy"}]},
-  "subject":{"reference":f"Patient/{patient_id}"},
-  "performedDateTime":"2020-04-20T14:30:00+00:00"
-}</code></pre>
+        <pre><code class="language-python">
+procedure_payload = {
+    "resourceType": "Procedure",
+    "status": "completed",
+    "code": {
+        "coding": [{
+            "system": "http://snomed.info/sct",
+            "code": "1220582003",
+            "display": "Functional Endoscopic Sinus Surgery (Procedure)"
+        }]
+    },
+    "subject": {"reference": f"Patient/{patient_id}"},
+    "performedDateTime": datetime.datetime.now().isoformat()
+}
+
+        </code></pre>
         <p>
           <strong>Challenge:</strong> The resource structure was unfamiliar at first.
           <br>
@@ -249,15 +290,19 @@ child_term = response.json()[0]["preferredTerm"]</code></pre>
         <li class="output-point">Saved as new_patient.txt (output: <code>MSH|^~&|OpenEMR_FHIR|...</code>).</li>
        </ul> 
         
-        <pre><code class="language-python">from hl7apy.core import Message
+        <pre><code class="language-python">
+from hl7apy.core import Message
 msg = Message("ADT_A01")
-msg.msh.msh_3 = "OpenEMR"
+msg.msh.msh_3 = "OpenEMR_FHIR"
 msg.msh.msh_9 = "ADT^A01"
-msg.pid.pid_3 = patient_id
-msg.pid.pid_5 = patient_name
-# … PV1, DG1 …
-with open("data/adt_message.txt","w") as f:
-    f.write(msg.to_er7())</code></pre>
+pid = Segment("PID")
+pid.pid_3 = patient_id
+pid.pid_5 = full_name
+msg.add(pid)
+with open(output_file, "w") as f:
+    f.write(msg.to_er7())
+
+        </code></pre>
         <p style="margin-top: 20px; margin-bottom: 20px;">
           <strong>Challenge:</strong> The main challenges we encountered were threefold. First, a terminology mismatch: the American spelling “Hypertriglyceridemia” did not match the British “hypertriglyceridaemia,” and the resource lacked a finding site, causing lookup failures. Second, access token refresh errors repeatedly forced us to manually retrieve new tokens. Third, our ETL pipeline initially returned a variety of conditions that weren’t true “disorders,” cluttering the dataset with irrelevant entries.</p>
         <p style="margin-top: 20px; margin-bottom: 20px;">
