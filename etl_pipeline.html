@@ -152,7 +152,8 @@ if ":" in prop_value:
         <p style="list-style-position: inside; padding-left: 2em; margin-top: 25px; margin-bottom: 10px"><strong>•  </strong>Resources included <code>meta.profile</code> for separate validation against custom profiles (e.g., <code>http://example.org/StructureDefinition/my-condition-profile</code>).</p>
         <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 30px;"><strong>•  </strong>Validation was performed outside the ETL process, as instructed.</p>
           
-        <pre><code res_patient = requests.post(PRIMARY_PATIENT_URL, headers=get_headers(), json=patient_payload)
+        <pre><code class="language-python">
+res_patient = requests.post(PRIMARY_PATIENT_URL, headers=get_headers(), json=patient_payload)
 if res_patient.status_code != 201:
     print(" Failed to post patient.")
     return
