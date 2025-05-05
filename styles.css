@@ -306,3 +306,18 @@ html {
   height: auto;           /* keep aspect ratio */
   object-fit: contain;    /* scale nicely inside its box */
 }
+
+/* ──────────────────────────────────────────────────────────────
+   Coding Tasks links (40–60 ETL page only)
+────────────────────────────────────────────────────────────── */
+#etl > h2 + ul li a {
+  color: #4dabf7;               /* your new link color */
+  text-decoration: none;        /* no underline by default */
+  transition: color 0.2s ease;  /* smooth color change */
+}
+
+#etl > h2 + ul li a:hover {
+  color: #63b3ed;               /* a slightly lighter blue on hover */
+  text-decoration: underline;   /* underline on hover */
+}
+
