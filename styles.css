@@ -286,42 +286,27 @@ html {
   }
 }
 
-/* ──────────────────────────────────────────────────────────────────
-   ETL “Coding Tasks” link colors
-────────────────────────────────────────────────────────────────── */
-#etl ul li a {
-  color: #64854a;           /* pick any hex/RGB/web‑safe color here */
-  text-decoration: none;    /* remove underline if you like */
-  transition: color 0.2s;
-}
-
-#etl ul li a:hover {
-  color: #F2B134;           /* change to your highlight color on hover */
-}
 .image-row {
   display: flex;
-  flex-wrap: nowrap;      
+  flex-wrap: nowrap;       /* keep them side‑by‑side */
+  gap: 20px;               /* gutter between them */
+  padding: 0 1rem;         /* ← add a bit of left/right padding */
+  box-sizing: border-box;  /* ensure padding stays inside the container */
   justify-content: flex-start;
-  align-items: flex-start;
 }
 
-/* remove the old flex rules */
 .image-row .section-image {
   margin: 0;
   height: auto;
   object-fit: contain;
 }
 
-/* First image: 40% width */
+/* First image: 40% of the padded area */
 .image-row .section-image:nth-child(1) {
   width: 40%;
-  /* give a little space between them */
-  margin-right: 2%;
 }
 
-/* Second image: remaining 58% */
+/* Second image: 60% of the padded area */
 .image-row .section-image:nth-child(2) {
-  width: 58%;
+  width: 60%;
 }
-
-
