@@ -310,14 +310,31 @@ html {
 /* ──────────────────────────────────────────────────────────────
    Coding Tasks links (40–60 ETL page only)
 ────────────────────────────────────────────────────────────── */
-#etl > h2 + ul li a {
-  color: #4dabf7;               /* your new link color */
-  text-decoration: none;        /* no underline by default */
-  transition: color 0.2s ease;  /* smooth color change */
+/* ──────────────────────────────────────────────────────────────
+   Coding Tasks links (ETL page only)
+────────────────────────────────────────────────────────────── */
+#etl ul li a {
+  color: #4dabf7;            /* your chosen blue for tasks */
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+#etl ul li a:hover {
+  color: #63b3ed;            /* lighter on hover */
+  text-decoration: underline;
 }
 
-#etl > h2 + ul li a:hover {
-  color: #63b3ed;               /* a slightly lighter blue on hover */
-  text-decoration: underline;   /* underline on hover */
+
+/* ──────────────────────────────────────────────────────────────
+   Don’t flex‑shrink content too much around tablet widths
+────────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .content {
+    display: block;          /* let content take full width below 1024px */
+  }
+  .content-inner {
+    max-width: none;         /* remove the desktop max‑width cap */
+    width: 100%;
+  }
 }
+
 
