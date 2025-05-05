@@ -119,24 +119,27 @@ body {
 .content {
   margin-left: 200px;
   padding: 40px 20px;
-  width: calc(100% - 200px);
   background-color: var(--content-bg);
   min-height: 100vh;
+  display: flex;       /* turn on flex */
+  /* no need for width calc any more */
   overflow-y: auto;
-  display: flex;
-  justify-content: flex-start;  /* fill full width */
 }
+
 
 .content-inner {
   width: 100%;
-  /* no max‑width so content always stretches */
+  /* no more max‑width so it uses the full .content width */
   max-width: none;
-  margin: 0;              /* remove auto‑centering */
-  padding: 0 20px;        /* optional horizontal breathing room */
+  /* remove auto centering since we want edge‑to‑edge */
+  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 40px;
+  /* flex: 1 will ensure it fills the parent flex container */
+  flex: 1;
 }
+
 
 /*──────────────────────────────────────────────────────────────────
   SECTION STYLING
