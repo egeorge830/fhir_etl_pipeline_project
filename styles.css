@@ -129,8 +129,10 @@ body {
 
 .content-inner {
   width: 100%;
-  max-width: 1200px;   /* ↑ bumped up from 900px */
-  margin: 0 auto;
+  /* no max‑width so content always stretches */
+  max-width: none;
+  margin: 0;              /* remove auto‑centering */
+  padding: 0 20px;        /* optional horizontal breathing room */
   display: flex;
   flex-direction: column;
   gap: 40px;
