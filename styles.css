@@ -298,40 +298,30 @@ html {
 #etl ul li a:hover {
   color: #F2B134;           /* change to your highlight color on hover */
 }
-/* ──────────────────────────────────────────────────────────────────
-   Increasing the Font size of link text
-────────────────────────────────────────────────────────────────── */
-/* increase font for the “output” link */
-.output-link {
-  font-size: 1.2rem;    /* or 18px, 1.3rem—whatever feels right */
-}
-.output-point {
-  list-style-position: inside;  /* bullet drawn inside padding */
-  padding-left: 1.5em;            /* indent the text */
-  font-size: 1.2rem;            /* control text size centrally */
-}
-
 .image-row {
   display: flex;
-  flex-wrap: nowrap;          /* don’t let them wrap */
-  gap: 20px;                  /* space between them */
-  justify-content: space-between;
-  margin: 2em 0;              /* optional spacing around the row */
+  flex-wrap: nowrap;      
+  justify-content: flex-start;
+  align-items: flex-start;
 }
 
+/* remove the old flex rules */
 .image-row .section-image {
   margin: 0;
   height: auto;
-  object-fit: cover;          /* optional: keeps aspect ratio nicely */
+  object-fit: contain;
 }
 
+/* First image: 40% width */
 .image-row .section-image:nth-child(1) {
-  flex: 0 0 40%;
-  max-width: 40%;
+  width: 40%;
+  /* give a little space between them */
+  margin-right: 2%;
 }
 
+/* Second image: remaining 58% */
 .image-row .section-image:nth-child(2) {
-  flex: 0 0 60%;
-  max-width: 60%;
+  width: 58%;
 }
+
 
