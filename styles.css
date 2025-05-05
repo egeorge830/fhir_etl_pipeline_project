@@ -286,27 +286,23 @@ html {
   }
 }
 
+
+
+
+
+
+
 .image-row {
   display: flex;
-  flex-wrap: nowrap;       /* keep them side‑by‑side */
-  gap: 20px;               /* gutter between them */
-  padding: 0 1rem;         /* ← add a bit of left/right padding */
-  box-sizing: border-box;  /* ensure padding stays inside the container */
-  justify-content: flex-start;
+  flex-wrap: wrap;        /* allow wrapping on narrow screens */
+  gap: 20px;              /* space between images */
+  justify-content: center;/* center the row */
+  margin: 2em 0;          /* optional vertical spacing */
 }
 
 .image-row .section-image {
-  margin: 0;
-  height: auto;
-  object-fit: contain;
-}
-
-/* First image: 40% of the padded area */
-.image-row .section-image:nth-child(1) {
-  width: 40%;
-}
-
-/* Second image: 60% of the padded area */
-.image-row .section-image:nth-child(2) {
-  width: 60%;
+  width: 48%;             /* roughly half the container each */
+  margin: 0;              /* reset any extra spacing */
+  height: auto;           /* keep aspect ratio */
+  object-fit: contain;    /* scale nicely inside its box */
 }
