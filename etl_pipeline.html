@@ -307,10 +307,7 @@ msg.add(pid)
 with open(output_file, "w") as f:
     f.write(msg.to_er7())
         </code></pre>
-        <p style="margin-top: 20px; margin-bottom: 20px;">
-          <strong>Challenge:</strong> The main challenges we encountered were threefold. First, a terminology mismatch: the American spelling “Hypertriglyceridemia” did not match the British “hypertriglyceridaemia,” and the resource lacked a finding site, causing lookup failures. Second, access token refresh errors repeatedly forced us to manually retrieve new tokens. Third, our ETL pipeline initially returned a variety of conditions that weren’t true “disorders,” cluttering the dataset with irrelevant entries.</p>
-        <p style="margin-top: 20px; margin-bottom: 20px;">
-          <strong>Resolution:</strong> To resolve these issues, we took a multi‑pronged approach. We chose “sinusitis” as a reliable fallback condition because its SNOMED mappings are consistent, thereby avoiding spelling and site mismatches. We also added robust error handling to our <code>get_access_token()</code> function so that it automatically refreshes or re‑retrieves tokens whenever the API returns authentication failures. Finally, we implemented a simple Python filter that loops through retrieved conditions and keeps only those whose display name contains “(disorder),” ensuring we process only true disorder resources.
+        
       </section>
     </div>
   </div>
