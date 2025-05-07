@@ -107,7 +107,7 @@
         <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Python json library to structure FHIR payloads (e.g., <code>child_condition_payload.json</code>).
 </p>
         <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 30px;"><strong>•  </strong>hl7apy library for HL7 v2 message generation (Task 5), mapping FHIR data to segments like DG1 (ICD-10 <code>"J32.9"</code>).</p>
-        <pre><code def get_snomed_parent(code):
+        <pre><code class="language-python"> def get_snomed_parent(code):
     url = f"{SNOMED_HERMES_URL}/search?constraint=>!{code.strip()}"
     res = requests.get(url)
     if res.status_code == 200 and res.json():
