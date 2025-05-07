@@ -63,7 +63,7 @@ def create_blood_pressure_observation(patient_id):
         },
         "effectiveDateTime": datetime.date.today().isoformat(),
         "performer": [{
-            "reference": "Practitioner/4"
+            "reference": "Practitioner/8"
         }],
         "interpretation": [{
             "coding": [{
