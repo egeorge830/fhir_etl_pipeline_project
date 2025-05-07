@@ -61,12 +61,12 @@ def create_procedure(patient_id):
         },
         "performedDateTime": datetime.datetime.now().isoformat(),
         "recorder": {
-            "reference": "Practitioner/4",
+            "reference": "Practitioner/8",
             "display": "Dr Adam Careful"
         },
         "performer": [{
             "actor": {
-                "reference": "Practitioner/4",
+                "reference": "Practitioner/8",
                 "display": "Dr Adam Careful"
             }
         }],
