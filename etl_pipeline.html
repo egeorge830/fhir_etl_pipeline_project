@@ -107,33 +107,48 @@
         <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 10px;"><strong>•  </strong>Python json library to structure FHIR payloads (e.g., <code>child_condition_payload.json</code>).
 </p>
         <p style="list-style-position: inside; padding-left: 2em; margin-top: 10px; margin-bottom: 30px;"><strong>•  </strong>hl7apy library for HL7 v2 message generation (Task 5), mapping FHIR data to segments like DG1 (ICD-10 <code>"J32.9"</code>).</p>
-        <pre><code def get_snomed_parent(code):
-    url = f"{SNOMED_HERMES_URL}/search?constraint=>!{code.strip()}"
-    res = requests.get(url)
-    if res.status_code == 200 and res.json():
-        save_json(res.json(), "parent_conditions")
-        parent_code = res.json()[0]['conceptId']
-        parent_term = res.json()[0]['preferredTerm']
-        url_parent = f"{SNOMED_HERMES_URL}/concepts/{parent_code}/properties?expand=0&format=id:syn"
-        res_parent = requests.get(url_parent)
-        if res_parent.status_code == 200 and res_parent.json():
-            properties = res_parent.json()
-            finding_site_code = None
-            finding_site_term = None
-            for key, value in properties.items():
-                if isinstance(value, dict):
-                    for prop_key, prop_value in value.items():
-                        if "Finding site" in prop_key:
-                           ».
+        <pre><code class="language-python"> # Transformation logic across ETL tasks
 
-```python
-if ":" in prop_value:
-                                finding_site_code, finding_site_term = prop_value.split(":", 1)
-                                finding_site_code = finding_site_code.strip()
-                                finding_site_term = finding_site_term.strip()
-                            break
-            return parent_code, parent_term, finding_site_code, finding_site_term
-    return None, None, None, None
+# Patient transformation
+full_name = f"{patient['name'][0]['family']}^{patient['name'][0]['given'][0]}"
+gender = patient.get("gender", "").upper()
+gender = {"MALE": "M", "FEMALE": "F"}.get(gender, gender)
+birthdate = patient.get("birthDate", "").replace("-", "")
+address = patient.get("address", [{}])[0]
+address_str = f"{address.get('line', [''])[0]}^^{address.get('city', '')}^{address.get('state', '')}^{address.get('postalCode', '')}"
+
+# Condition transformation
+condition_code = condition["code"]["coding"][0]["code"]
+condition_display = condition["code"]["coding"][0]["display"]
+
+# Map SNOMED to ICD-10
+map_url = f"http://159.65.173.51:8080/v1/snomed/concepts/{condition_code}/map/447562003"
+icd_code = requests.get(map_url).json()[0].get("mapTarget")
+
+# Observation (BP) transformation
+bp_obs = {
+    "component": [
+        {
+            "code": {"coding": [{"code": "8480-6", "system": "http://loinc.org"}]},
+            "valueQuantity": {"value": bp["systolic"], "unit": "mmHg"}
+        },
+        {
+            "code": {"coding": [{"code": "8462-4", "system": "http://loinc.org"}]},
+            "valueQuantity": {"value": bp["diastolic"], "unit": "mmHg"}
+        }
+    ]
+}
+
+# Procedure transformation
+procedure_fhir = {
+    "code": {
+        "coding": [{
+            "system": "http://snomed.info/sct",
+            "code": procedure["snomed_code"],
+            "display": procedure["description"]
+        }]
+    }
+}
 
                </code></pre>
 
