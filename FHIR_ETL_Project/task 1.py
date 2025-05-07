@@ -19,7 +19,7 @@ data_dir.mkdir(exist_ok=True)
 # Loading access token from JSON file
 def get_access_token():
     token_file = data_dir / "access_token.json"
-    if not token_file.exists():
+    if not token_file.exists(): #this is to handle error when the access token is not found
         print("access_token.json not found")
         return None
     with open(token_file) as f:
@@ -40,7 +40,7 @@ def search_patient_by_name(name):
     res = requests.get(url, headers=get_headers())
     if res.status_code == 200 and 'entry' in res.json():
         return res.json()['entry'][0]['resource']
-    print("No patient found.")
+    print("No patient found.") #if api call fails, and we don't get a successful response
     return None
 
 
@@ -139,22 +139,24 @@ def save_json(obj, name):
 def main():
     patient_data = search_patient_by_name("Criselda")
     if not patient_data:
-        return
+        return # if there's no patient with this name
 
     search_patient_by_name_gender(name_string='Criselda', gender='female')
 
+    #    Extract all conditions and select one disorder condition as the main condition
     disorder_conditions = get_condition_snomed(patient_data['id'])
     snomed_code = disorder_conditions[0]['snomed_code']  # this will call the first disorder condition
-    con_verification = disorder_conditions[0]['verification']
-    print("Selected SNOMED:", snomed_code)
+    con_verification = disorder_conditions[0]['verification'] #from main disorder to use for posting
+    print("Selected SNOMED:", snomed_code) #saved the snomed code of the main disorder condition in snomed_code variable
 
+    #Extract parent condition of the main disorder condition of patient
     parent_code, parent_term, finding_site_code, finding_site_term = get_snomed_parent(snomed_code)
     print(parent_code, parent_term)
     if not parent_code:
         print("No parent SNOMED found.")
         return
 
-    # Creating and POSTing Patient to Primary care EHR
+    # Create json structure to Post Patient to Primary care EHR
     patient_payload = {
         "resourceType": "Patient",
         "meta": {
@@ -198,15 +200,15 @@ def main():
 
     res_patient = requests.post(PRIMARY_PATIENT_URL, headers=get_headers(), json=patient_payload)
     if res_patient.status_code != 201:
-        print(" Failed to post patient.")
+        print(" Failed to post patient.") #error handling
         return
     patient_id = res_patient.json()['id']
     print(" Patient created:", patient_id)
-    # Saving patient_id for Task 1 and 2
+    # Saved patient_id for future
     with open(data_dir / "task1_patient_id.json", "w") as f:
         json.dump({"patient_id": patient_id}, f)
 
-    # Creating and POSTing Condition
+    # Create and POST Condition
     condition_payload = {
         "resourceType": "Condition",
         "id": "cond1",
@@ -269,7 +271,7 @@ def main():
         return
     print(" Condition created:", res_cond.json()['id'])
 
-    # Saving both as JSON
+    # Saved both as JSON
     save_json(patient_payload, "patient_details_payload")
     save_json(condition_payload, "parent_condition_payload")
     print(" Saved patient_details_payload.json and parent_condition_payload.json. Now run validation script.")
