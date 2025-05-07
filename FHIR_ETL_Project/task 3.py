@@ -1,3 +1,4 @@
+# TASK  3: Create Observation for Existing Patient in Primary Care FHIR Server
 import requests
 import json
 from pathlib import Path
@@ -6,16 +7,19 @@ import datetime
 FHIR_OBSERVATION_URL = "http://137.184.71.65:8080/fhir/Observation"
 data_dir = Path("data")
 
+# Loading access token from file
 def get_access_token():
     with open(data_dir / "access_token.json") as f:
         return json.load(f).get("access_token")
 
+# Build the headers
 def get_headers():
     return {
         "Authorization": f"Bearer {get_access_token()}",
         "Content-Type": "application/json"
     }
 
+# Get patient ID from Task 1 output file
 def read_patient_id(file_name="task1_patient_id.json"):
     """this reads the patient ID from the given JSON file created in Task 1."""
     try:
@@ -27,7 +31,7 @@ def read_patient_id(file_name="task1_patient_id.json"):
         print("Error: task1_patient_id.json file not found. Cannot link observation.")
         return None
 
-
+# Create observation
 def create_blood_pressure_observation(patient_id):
     """this creates a Blood Pressure observation and link it to the patient with id."""
     observation_payload = {
